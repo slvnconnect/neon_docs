@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation de Neon</title>
+    <script
+      type="text/javascript"
+      src="http://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=90c_IRSy1Bk82P9foLYyDUoYYPC-PEqZ2dqWo1V6AIPm9-iR10spIz_5oLQW7naY"
+      charset="UTF-8"
+    ></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3b82f6",
+              secondary: "#10b981",
+              dark: "#1f2937",
+              light: "#f9fafb",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-light text-dark font-sans overflow-x-hidden">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <a href="#a" class="text-xl font-bold text-primary">Neon</a>
+        <nav class="hidden md:flex space-x-8">
+          <a
+            href="#installation"
+            class="text-dark hover:text-primary transition-colors"
+            >Installation</a
+          >
+          <a
+            href="#commandes"
+            class="text-dark hover:text-primary transition-colors"
+            >Commandes</a
+          >
+          <a
+            href="#bonnes-pratiques"
+            class="text-dark hover:text-primary transition-colors"
+            >Bonnes pratiques</a
+          >
+          <a
+            href="#exemple-projet"
+            class="text-dark hover:text-primary transition-colors"
+            >Exemple de projet</a
+          >
+        </nav>
+        <button id="menu-toggle" class="md:hidden text-dark focus:outline-none">
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex flex-col space-y-2">
+          <a
+            href="#installation"
+            class="text-dark hover:text-primary transition-colors"
+            >Installation</a
+          >
+          <a
+            href="#commandes"
+            class="text-dark hover:text-primary transition-colors"
+            >Commandes</a
+          >
+          <a
+            href="#bonnes-pratiques"
+            class="text-dark hover:text-primary transition-colors"
+            >Bonnes pratiques</a
+          >
+          <a
+            href="#exemple-projet"
+            class="text-dark hover:text-primary transition-colors"
+            >Exemple de projet</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+      <section class="mb-16">
+        <h1 id="a" class="text-4xl font-bold text-dark mb-6">
+          Documentation de Neon
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+          Neon est un outil CLI puissant pour générer rapidement des sites web
+          professionnels à partir de fichiers texte simples. Avec Neon, vous
+          pouvez créer des interfaces web modernes et cohérentes en quelques
+          secondes, sans avoir à écrire de code HTML ou CSS.
+        </p>
+        <div class="bg-primary text-white p-6 rounded-lg shadow-md">
+          <p class="text-lg font-medium">Prêt à commencer ?</p>
+          <p class="mt-2">
+            Installez Neon et créez votre premier site en quelques minutes.
+          </p>
+          <a
+            href="#installation"
+            class="inline-block mt-4 bg-white text-primary px-6 py-2 rounded-md hover:bg-gray-100 transition-colors"
+            >Installer Neon</a
+          >
+        </div>
+      </section>
+
+      <section id="installation" class="mb-16">
+        <h2 class="text-3xl font-bold text-dark mb-6">Installation</h2>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm mb-8">
+          <h3 class="text-xl font-semibold text-dark mb-4">
+            Installation globale via npm
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Pour installer Neon globalement sur votre système, utilisez la
+            commande suivante :
+          </p>
+          <div class="bg-gray-800 text-white p-4 rounded-md mb-4">
+            <pre><code>npm install -g @slvn/neon</code></pre>
+          </div>
+          <p class="text-gray-600 mb-4">
+            Pour vérifier que l'installation a réussi, exécutez :
+          </p>
+          <div class="bg-gray-800 text-white p-4 rounded-md mb-4">
+            <pre><code>neon --version</code></pre>
+          </div>
+          <p class="text-gray-600">
+            Si vous rencontrez des problèmes, assurez-vous que Node.js et npm
+            sont correctement installés sur votre système.
+          </p>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold text-dark mb-4">
+            Résolution des erreurs courantes
+          </h3>
+          <ul class="list-disc pl-6 text-gray-600">
+            <li class="mb-2">
+              Si vous obtenez une erreur de permission, essayez d'exécuter la
+              commande avec <code>sudo</code> (sur macOS/Linux) ou en tant
+              qu'administrateur (sur Windows).
+            </li>
+            <li class="mb-2">
+              Si npm n'est pas reconnu, assurez-vous qu'il est ajouté à votre
+              PATH système.
+            </li>
+            <li>
+              Si la version de Neon n'est pas affichée, vérifiez que
+              l'installation s'est bien déroulée.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="commandes" class="mb-16">
+        <h2 class="text-3xl font-bold text-dark mb-6">Commandes</h2>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm mb-8">
+          <h3 class="text-xl font-semibold text-dark mb-4">
+            neon create &lt;nom-du-site&gt;
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Cette commande crée un nouveau dossier pour votre projet avec les
+            fichiers nécessaires.
+          </p>
+          <div class="bg-gray-800 text-white p-4 rounded-md mb-4">
+            <pre><code>neon create monsite</code></pre>
+          </div>
+          <p class="text-gray-600">
+            Le dossier <code>monsite</code> contiendra deux fichiers :
+          </p>
+          <ul class="list-disc pl-6 text-gray-600">
+            <li class="mb-2">
+              <code>int.txt</code> : fichier d'intention où vous décrivez votre
+              site
+            </li>
+            <li>
+              <code>readme.md</code> : fichier de documentation pour votre
+              projet
+            </li>
+          </ul>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold text-dark mb-4">
+            neon build &lt;int.txt&gt;
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Cette commande génère un site HTML complet à partir de votre fichier
+            d'intention.
+          </p>
+          <div class="bg-gray-800 text-white p-4 rounded-md mb-4">
+            <pre><code>neon build int.txt</code></pre>
+          </div>
+          <p class="text-gray-600">
+            Le site généré respectera l'intention que vous avez décrite dans
+            <code>int.txt</code> et sera optimisé pour le web.
+          </p>
+        </div>
+      </section>
+
+      <section id="bonnes-pratiques" class="mb-16">
+        <h2 class="text-3xl font-bold text-dark mb-6">Bonnes pratiques</h2>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm mb-8">
+          <h3 class="text-xl font-semibold text-dark mb-4">
+            Structurer int.txt
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Pour obtenir les meilleurs résultats, suivez ces bonnes pratiques
+            lors de la rédaction de votre fichier d'intention :
+          </p>
+          <ul class="list-disc pl-6 text-gray-600">
+            <li class="mb-2">
+              Utilisez des phrases claires et concises pour décrire chaque
+              section de votre site
+            </li>
+            <li class="mb-2">
+              Séparez les différentes sections de votre site par des lignes
+              vides
+            </li>
+            <li>
+              Utilisez des balises de formatage de base pour mettre en valeur le
+              contenu important
+            </li>
+          </ul>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm mb-8">
+          <h3 class="text-xl font-semibold text-dark mb-4">Design cohérent</h3>
+          <p class="text-gray-600 mb-4">
+            Pour obtenir un design professionnel et cohérent, suivez ces
+            conseils :
+          </p>
+          <ul class="list-disc pl-6 text-gray-600">
+            <li class="mb-2">Utilisez une typographie moderne et lisible</li>
+            <li class="mb-2">Choisissez une palette de couleurs harmonieuse</li>
+            <li>Assurez-vous que le contenu est bien structuré et organisé</li>
+          </ul>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold text-dark mb-4">
+            Builds propres et performants
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Pour obtenir des builds propres, lisibles et performants, suivez ces
+            règles :
+          </p>
+          <ul class="list-disc pl-6 text-gray-600">
+            <li class="mb-2">
+              Vérifiez que votre fichier d'intention est bien formaté
+            </li>
+            <li class="mb-2">
+              Assurez-vous que toutes les images sont optimisées
+            </li>
+            <li>
+              Testez votre site sur différents appareils pour garantir une
+              expérience utilisateur optimale
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="exemple-projet" class="mb-16">
+        <h2 class="text-3xl font-bold text-dark mb-6">Exemple de projet</h2>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold text-dark mb-4">
+            Projet Neon de démonstration
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Voici un exemple de fichier d'intention (<code>int.txt</code>) et de
+            fichier de documentation (<code>readme.md</code>) pour un projet
+            Neon.
+          </p>
+          <div class="mb-6">
+            <h4 class="text-lg font-semibold text-dark mb-2">int.txt</h4>
+            <div class="bg-gray-800 text-white p-4 rounded-md">
+              <p>
+                <code
+                  ># Mon Site Web <br /><br />## Accueil Bienvenue sur mon site
+                  web professionnel. Je suis passionné par le développement web
+                  et je souhaite partager mes connaissances avec le monde
+                  entier.<br /><br />
+                  ## À propos Je suis un développeur web expérimenté avec plus
+                  de 10 ans d'expérience dans le domaine. J'ai travaillé sur de
+                  nombreux projets passionnants et j'ai acquis une expertise
+                  solide dans les technologies modernes.<br /><br />
+                  ## Projets Voici quelques-uns de mes projets récents :
+                  <br /><br />1. **Projet A** : Un site web e-commerce pour une
+                  marque de mode. <br />
+                  2. **Projet B** : Une application web de gestion de tâches
+                  pour les équipes. <br />3. **Projet C** : Un blog personnel
+                  pour partager mes idées et mes réflexions. <br /><br />##
+                  Contact Vous pouvez me contacter à l'adresse email suivante :
+                  contact@monsiteweb.com</code
+                >
+              </p>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold text-dark mb-2">readme.md</h4>
+            <div class="bg-gray-800 text-white p-4 rounded-md">
+              <p>
+                <code
+                  ># Documentation du Projet Neon<br /><br />
+
+                  ## Introduction<br />
+                  Ce projet a été créé avec Neon, un outil CLI puissant pour
+                  générer rapidement des sites web professionnels à partir de
+                  fichiers texte simples.<br /><br />
+
+                  ## Structure du Projet<br />
+                  Le projet contient les fichiers suivants :<br /><br />
+
+                  - `int.txt` : fichier d'intention où est décrite la structure
+                  et le contenu du site<br />
+                  - `readme.md` : ce fichier de documentation<br /><br />
+
+                  ## Commandes Utiles<br />
+                  Pour exécuter le projet, utilisez les commandes suivantes :<br /><br />
+
+                  - `neon build int.txt` : génère le site HTML à partir du
+                  fichier d'intention<br />
+                  - `neon serve` : lance un serveur de développement pour
+                  visualiser le site</code
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-dark text-white py-8">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-4 md:mb-0">
+            <a href="#" class="text-2xl font-bold text-primary">Neon</a>
+            <p class="mt-2 text-gray-300">
+              Outil CLI pour générer des sites web professionnels
+            </p>
+          </div>
+          <div class="flex space-x-4">
+            <a
+              href="#installation"
+              class="text-gray-300 hover:text-primary transition-colors"
+              >Installation</a
+            >
+            <a
+              href="#commandes"
+              class="text-gray-300 hover:text-primary transition-colors"
+              >Commandes</a
+            >
+            <a
+              href="#bonnes-pratiques"
+              class="text-gray-300 hover:text-primary transition-colors"
+              >Bonnes pratiques</a
+            >
+            <a
+              href="#exemple-projet"
+              class="text-gray-300 hover:text-primary transition-colors"
+              >Exemple de projet</a
+            >
+          </div>
+        </div>
+        <div
+          class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400"
+        >
+          <p>&copy; 2023 Neon. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuToggle.addEventListener("click", function () {
+          mobileMenu.classList.toggle("hidden");
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: "smooth",
+              });
+
+              // Close mobile menu if open
+              if (!mobileMenu.classList.contains("hidden")) {
+                mobileMenu.classList.add("hidden");
+              }
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
